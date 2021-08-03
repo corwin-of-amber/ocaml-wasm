@@ -5,15 +5,13 @@ zip -j base.zip ocaml ocamlc stdlib/*.cm[ai] stdlib/*.cmo otherlibs/str/*.cm[ai]
 
 
 VER=`node -p 'require("./package.json").version'`
-FN=ocaml-wasm-$VER.tgz
 
 rm -rf package 
 mkdir -p package/bin
 cp runtime/ocamlrun.wasm *.wasm otherlibs/*/*.wasm package/bin/
 cp package.json README.md package/
 touch package/index.js
-mv `npm pack ./package` $FN
-echo $FN
+npm pack ./package
 
 
 VER=`node -p 'require("./package.base.json").version'`
