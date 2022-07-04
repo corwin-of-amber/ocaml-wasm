@@ -1,0 +1,21 @@
+diff --git a/.gitignore b/.gitignore
+index cd5bf11c2..b8e497ce5 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -38,6 +38,16 @@ _ocamltestd
+ .merlin
+ _build
+ 
++*.wo
++*.wa
++*.wasm
++*.wat
++*.tgz
++/base.zip
++/package
++/wasi
++node_modules
++
+ # local to root directory
+ 
+ /Makefile.build_config
