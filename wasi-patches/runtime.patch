@@ -1,0 +1,173 @@
+diff --git a/Makefile b/Makefile
+index 41d8e2636..8e752b353 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1093,3 +1093,13 @@ config.status:
+ 	@echo "	make install"
+ 	@echo "should work."
+ 	@false
++
++
++# Additions for WebAssembly port
++.PHONY: wasm
++wasm:
++	cp wasi-preconf/runtime/*.h runtime/caml/
++	make -C runtime clean
++	wasi-kit make -C runtime ocamlrun
++	# (optional) build shared library stubs
++	./compile-shlibs
+diff --git a/runtime/debugger.c b/runtime/debugger.c
+index 53d85c943..493256178 100644
+--- a/runtime/debugger.c
++++ b/runtime/debugger.c
+@@ -49,6 +49,11 @@ CAMLexport void caml_debugger_cleanup_fork(void)
+ {
+ }
+ 
++opcode_t caml_debugger_saved_instruction(code_t pc)
++{
++    return 0;
++}
++
+ #else
+ 
+ #ifdef HAS_UNISTD
+diff --git a/runtime/interp.c b/runtime/interp.c
+index a59811c87..084ee87d5 100644
+--- a/runtime/interp.c
++++ b/runtime/interp.c
+@@ -209,6 +209,15 @@ sp is a local copy of the global variable Caml_state->extern_sp. */
+ static intnat caml_bcodcount;
+ #endif
+ 
++#ifdef __wasi__
++#include <alloca.h>
++#include <wasi/control.h>
++#else
++/* these are there only for `__control_setjmp` (wasi-kernel) */
++#undef __block
++#define __block
++#endif
++
+ /* The interpreter itself */
+ 
+ value caml_interprete(code_t prog, asize_t prog_size)
+@@ -217,6 +226,10 @@ value caml_interprete(code_t prog, asize_t prog_size)
+   register code_t pc PC_REG;
+   register value * sp SP_REG;
+   register value accu ACCU_REG;
++#elif defined __wasi__
++  __block code_t pc;
++  __block value * sp;
++  __block value accu;
+ #else
+   register code_t pc;
+   register value * sp;
+@@ -229,31 +242,25 @@ value caml_interprete(code_t prog, asize_t prog_size)
+   register char * jumptbl_base;
+ #endif
+ #endif
+-  value env;
+-  intnat extra_args;
++  __block value env;
++  __block intnat extra_args;
+   struct longjmp_buffer * initial_external_raise;
+   intnat initial_sp_offset;
+   /* volatile ensures that initial_local_roots
+      will keep correct value across longjmp */
+   struct caml__roots_block * volatile initial_local_roots;
+-  struct longjmp_buffer raise_buf;
++  __block struct longjmp_buffer raise_buf;
+ #ifndef THREADED_CODE
+-  opcode_t curr_instr;
++  __block opcode_t curr_instr;
+ #endif
+ 
++#ifndef __wasi__
+ #ifdef THREADED_CODE
+   static void * jumptable[] = {
+ #    include "caml/jumptbl.h"
+   };
+ #endif
+-
+-  if (prog == NULL) {           /* Interpreter is initializing */
+-#ifdef THREADED_CODE
+-    caml_instr_table = (char **) jumptable;
+-    caml_instr_base = Jumptbl_base;
+ #endif
+-    return Val_unit;
+-  }
+ 
+ #if defined(THREADED_CODE) && defined(ARCH_SIXTYFOUR) && !defined(ARCH_CODE32)
+   jumptbl_base = Jumptbl_base;
+@@ -264,7 +271,18 @@ value caml_interprete(code_t prog, asize_t prog_size)
+   initial_external_raise = Caml_state->external_raise;
+   caml_callback_depth++;
+ 
++#ifdef __wasi__
++__control_setjmp(raise_buf.buf, ^ void (int val) {
++#ifdef THREADED_CODE
++  static void * jumptable[] = {
++#    include "caml/jumptbl.h"
++  };
++#endif
++
++  if (val) {
++#else
+   if (sigsetjmp(raise_buf.buf, 0)) {
++#endif
+     Caml_state->local_roots = initial_local_roots;
+     sp = Caml_state->extern_sp;
+     accu = Caml_state->exn_bucket;
+@@ -278,6 +296,18 @@ value caml_interprete(code_t prog, asize_t prog_size)
+     }
+     goto raise_notrace;
+   }
++  if (prog == NULL) {           /* Interpreter is initializing */
++#ifdef THREADED_CODE
++    caml_instr_table = (char **) jumptable;
++    caml_instr_base = Jumptbl_base;
++#endif
++#ifdef __wasi__
++    accu = Val_unit; return;
++#else
++    return Val_unit;
++#endif
++  }
++
+   Caml_state->external_raise = &raise_buf;
+ 
+   sp = Caml_state->extern_sp;
+@@ -892,7 +922,11 @@ value caml_interprete(code_t prog, asize_t prog_size)
+         Caml_state->extern_sp = (value *) ((char *) Caml_state->stack_high
+                                     - initial_sp_offset);
+         caml_callback_depth--;
++#ifdef __wasi__
++        accu = Make_exception_result(accu); return;
++#else
+         return Make_exception_result(accu);
++#endif
+       }
+       sp = Caml_state->trapsp;
+       pc = Trap_pc(sp);
+@@ -1149,7 +1183,11 @@ value caml_interprete(code_t prog, asize_t prog_size)
+       Caml_state->external_raise = initial_external_raise;
+       Caml_state->extern_sp = sp;
+       caml_callback_depth--;
++#ifdef __wasi__
++      return;
++#else
+       return accu;
++#endif
+ 
+     Instruct(EVENT):
+       if (--caml_event_count == 0) {
+@@ -1177,4 +1215,8 @@ value caml_interprete(code_t prog, asize_t prog_size)
+     }
+   }
+ #endif
++#ifdef __wasi__
++});
++  return accu;
++#endif
+ }
