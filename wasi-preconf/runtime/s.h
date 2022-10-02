@@ -189,7 +189,7 @@
 
 /* Define HAS_PUTENV if you have putenv(). */
 
-#define HAS_LOCALE_H 1
+// #define HAS_LOCALE_H 1
 
 /* Define HAS_LOCALE_H if you have the include file <locale.h> and the
    uselocale() function. */

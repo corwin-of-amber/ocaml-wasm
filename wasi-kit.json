@@ -8,6 +8,12 @@
             "-Wl,-allow-undefined", "-Wl,--import-table", "-Wl,--export-all"],
         "noargs": ["re:^-Wl"]
     },
+    "ocamlrund": {
+        "output": "ocamlrund.wasm",
+        "args": ["-lwasi-emulated-signal",
+            "-Wl,-allow-undefined", "-Wl,--import-table", "-Wl,--export-all"],
+        "noargs": ["re:^-Wl"]
+    },
     "dllthreads.so": {
         "output": "dllthreads.wasm",
         "args": ["-fPIC", "--target=wasm32-unknown-emscripten", "-D__wasi__",

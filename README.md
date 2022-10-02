@@ -58,3 +58,32 @@ The last command also builds stubs for shared libraries `str`, `unix`, and `thre
 It uses wasi-sdk's version of `clang`, but with `--target wasm32-unknown-emscripten`,
 since shared-library support in WASI is still incomplete.
 
+
+## Debugging OCaml Externals
+
+C externals are usable in WebAssembly as long as they are compiled to `.wasm` and
+linked with `dyld.preload` as described above.
+The can, however, be some incompatibilities w.r.t. the calling convention; esp.,
+WebAssembly functions are typed, so casting function pointers is disallowed.
+This may lead to the external call failing with "function type mismatch" where in
+a native build it will silently skip.
+In particular, functions of types `unit -> 'a` are sometimes typed in C as
+`CAMLprim value ext_func()`, relying on the ABI to silently ignore the excess
+unit argument.
+
+To trace and troubleshoot external calls, inject this incantation at strategic
+locations within `runtime/interp.c`:
+```
+    printf("*EXTERNAL* %d %s\n", *pc, (char*)caml_prim_name_table.contents[*pc]);
+```
+
+A common place would be after `Instruct(C_CALL1)`, but of course other `C_CALL`s
+may apply as well.
+
+Now compile `ocamlrun` in debug mode to enable storing the names of the primitives
+in `caml_prim_name_table`.
+```
+wasi-kit make -C runtime ocamlrund
+```
+
+Use `ocamlrund.wasm` instead of `ocamlrun.wasm` and observe the output.
