@@ -6,10 +6,12 @@
     "ocamlrun": {
         "output": "ocamlrun.wasm",
         "args": ["-lwasi-emulated-signal",
-            "-Wl,-allow-undefined", "-Wl,--import-table", "-Wl,--export-all"],
+            "-Wl,-allow-undefined", "-Wl,--import-table", "-Wl,--export-all",
+            "-Wl,--max-memory=4294967296"],
         "noargs": ["re:^-Wl", "-pthread"]
     },
     "dllthreads.so": {
+        "native": false,
         "output": "dllthreads.wasm",
         "args": ["-fPIC", "--target=wasm32-unknown-emscripten", "-D__wasi__",
                  "-nostdlib", "-Wl,--shared", "-Wl,--export-all", 

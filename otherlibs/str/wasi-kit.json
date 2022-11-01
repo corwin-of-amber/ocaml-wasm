@@ -1,0 +1,13 @@
+{
+    "*": {
+        "args": ["-fPIC", "--target=wasm32-unknown-emscripten", "-D__wasi__",
+                 "-D_WASI_EMULATED_MMAN"],
+                 "noargs": ["-pthread"]
+    },
+    "./dllcamlstr.so": {
+        "output": "dllcamlstr.wasm",
+        "args": ["-nostdlib", "-Wl,--shared", "-Wl,--export-all", 
+                 "-Wno-unused-command-line-argument"],
+        "noargs": ["re:^-Wl"]
+    }
+}
