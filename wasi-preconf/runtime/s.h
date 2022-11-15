@@ -46,16 +46,24 @@
 #define HAS_C99_FLOAT_OPS 1
 
 /* Define HAS_C99_FLOAT_OPS if <math.h> conforms to ISO C99.
-   In particular, it should provide expm1(), log1p(), hypot(), copysign(). */
+   In particular, it should provide expm1(), log1p(), hypot(), fma(),
+   exp2(), log2(), cbrt(), acosh(), asinh(), atanh(), erf(), erfc(),
+   trunc(), round(), copysign(). */
 
 #define HAS_WORKING_FMA 1
 
 /* Define HAS_WORKING_FMA if the fma function is correctly implemented. The
-   newlib library (intentionally) just has return x * y + z. */
+   newlib library (intentionally) just has return x * y + z. This hatch is
+   also used for https://sourceforge.net/p/mingw-w64/bugs/848/ */
 
-#define HAS_GETRUSAGE 1
+#define HAS_WORKING_ROUND 1
 
-#define HAS_TIMES 1
+/* Define HAS_WORKING_ROUND is the round function is correctly implemented. This
+   hatch exists primarily for https://sourceforge.net/p/mingw-w64/bugs/573/ */
+
+// #define HAS_GETRUSAGE 1
+
+// #define HAS_TIMES 1
 
 /* #undef HAS_SECURE_GETENV */
 
@@ -65,18 +73,27 @@
 
 /* 2. For the Unix library. */
 
-//#define HAS_SOCKETS 1
+// #define HAS_SOCKETS 1
 
 /* Define HAS_SOCKETS if you have BSD sockets. */
+
+/* #undef HAS_SOCKETPAIR */
+
+/* Define HAS_SOCKETPAIR if you have the socketpair function. Only
+   relevant on Windows. */
 
 #define HAS_SOCKLEN_T 1
 
 /* Define HAS_SOCKLEN_T if the type socklen_t is defined in
    /usr/include/sys/socket.h. */
 
+/* #undef HAS_AFUNIX_H */
+
+/* Define HAS_AFUNIX_H if you have <afunix.h>. */
+
 #define HAS_INET_ATON 1
 
-/* #undef HAS_IPV6 */
+#define HAS_IPV6 1
 
 #define HAS_STDINT_H 1
 
@@ -106,6 +123,10 @@
 #define HAS_GETCWD 1
 
 /* Define HAS_GETCWD if the library provides the getcwd() function. */
+
+#define HAS_SYSTEM 1
+
+/* Define HAS_SYSTEM if the library provides the system() function. */
 
 #define HAS_UTIME 1
 #define HAS_UTIMES 1
@@ -138,6 +159,9 @@
 
 /* Define HAS_SYMLINK if you have symlink() and readlink() and lstat(). */
 
+#define HAS_REALPATH 1
+/* Define HAS_REALPATH if you have realpath(). */
+
 #define HAS_WAIT4 1
 #define HAS_WAITPID 1
 
@@ -152,7 +176,7 @@
 
 /* Define HAS_SETGROUPS if you have setgroups(). */
 
-/* #undef HAS_INITGROUPS */
+#define HAS_INITGROUPS 1
 
 /* Define HAS_INITGROUPS if you have initgroups(). */
 
@@ -189,6 +213,10 @@
 
 /* Define HAS_PUTENV if you have putenv(). */
 
+#define HAS_SETENV_UNSETENV 1
+
+/* Define HAS_SETENV_UNSETENV if you have setenv() and unsetenv(). */
+
 // #define HAS_LOCALE_H 1
 
 /* Define HAS_LOCALE_H if you have the include file <locale.h> and the
@@ -210,16 +238,16 @@
 
 #define HAS_PWRITE 1
 
-// #define HAS_NANOSECOND_STAT 1
+/* #undef HAS_NANOSECOND_STAT */
 
-#define HAS_GETHOSTBYNAME_R 6
+/* #undef HAS_GETHOSTBYNAME_R */
 
 /* Define HAS_GETHOSTBYNAME_R if gethostbyname_r() is available.
    The value of this symbol is the number of arguments of
    gethostbyname_r(): either 5 or 6 depending on prototype.
    (5 is the Solaris version, 6 is the Linux version). */
 
-#define HAS_GETHOSTBYADDR_R 8
+/* #undef HAS_GETHOSTBYADDR_R */
 
 /* Define HAS_GETHOSTBYADDR_R if gethostbyname_r() is available.
    The value of this symbol is the number of arguments of
@@ -232,33 +260,37 @@
 
 /* Define HAS_NICE if you have nice(). */
 
-// #define HAS_DUP3 1
+/* #undef HAS_DUP3 */
 
-// #define HAS_PIPE2 1
+/* #undef HAS_PIPE2 */
 
-#define HAS_ACCEPT4 1
+/* #undef HAS_ACCEPT4 */
 
-// #define HAS_GETAUXVAL 1
+/* #undef HAS_GETAUXVAL */
 
 // #define HAS_SYS_SHM_H 1
 
+#define HAS_SHMAT 1
+
 /* #undef HAS_EXECVPE */
+
+#define HAS_POSIX_SPAWN 1
 
 #define HAS_FFS 1
 /* #undef HAS_BITSCANFORWARD */
 
-/* #undef HAS_STACK_OVERFLOW_DETECTION */
+#define HAS_STACK_OVERFLOW_DETECTION 1
 
-/* #undef HAS_SIGWAIT */
+#define HAS_SIGWAIT 1
 
-/* #undef HAS_LIBBFD */
+/* #undef HAS_HUGE_PAGES */
 
-// #define HAS_HUGE_PAGES 1
-
-#define HUGE_PAGE_SIZE (4 * 1024 * 1024)
-
-/* #undef HAS_LIBUNWIND */
+/* #undef HUGE_PAGE_SIZE */
 
 /* #undef HAS_BROKEN_PRINTF */
 
 /* #undef HAS_STRERROR */
+
+/* #undef HAS_POSIX_MONOTONIC_CLOCK */
+
+// #define HAS_MACH_ABSOLUTE_TIME 1

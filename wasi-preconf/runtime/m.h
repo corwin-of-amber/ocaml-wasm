@@ -16,7 +16,7 @@
 
 /* Machine-related configuration */
 
-/* #undef ARCH_SIXTYFOUR */
+// #define ARCH_SIXTYFOUR 1
 
 /* Define ARCH_SIXTYFOUR if the processor has a natural word size of 64 bits.
    That is, sizeof(char *) = 8.
@@ -31,7 +31,7 @@
    (the least significant byte comes first).
 */
 
-#define ARCH_ALIGN_DOUBLE 1
+/* #undef ARCH_ALIGN_DOUBLE */
 
 /* Define ARCH_ALIGN_DOUBLE if the processor requires doubles to be
    doubleword-aligned. Leave ARCH_ALIGN_DOUBLE undefined if the processor
@@ -79,22 +79,13 @@
 
 #define PROFINFO_WIDTH 0
 
-/* #undef WITH_SPACETIME */
-/* #undef ENABLE_CALL_COUNTS */
-
-/* #undef NONSTANDARD_DIV_MOD */
-
-/* Leave NONSTANDARD_DIV_MOD undefined if the C operators / and % implement
-   round-towards-zero semantics, as specified by ISO C 9x and implemented
-   by most contemporary processors.  Otherwise, or if you don't know,
-   define NONSTANDARD_DIV_MOD: this will select a slower but correct
-   software emulation of division and modulus. */
-
 /* #undef ASM_CFI_SUPPORTED */
 
 /* #undef WITH_FRAME_POINTERS */
 
 /* #undef NO_NAKED_POINTERS */
+
+/* #undef NAKED_POINTERS_CHECKER */
 
 /* #undef WITH_PROFINFO */
 
@@ -107,3 +98,5 @@
 /* #undef FUNCTION_SECTIONS */
 
 #define SUPPORTS_ALIGNED_ATTRIBUTE 1
+
+/* #undef SUPPORTS_TREE_VECTORIZE */
