@@ -69,16 +69,17 @@ jobs:
 
       - name: build (step 3 make wasm)
         run: |
+          export NODE_OPTIONS=--openssl-legacy-provider
           npm i
           export WASI_SDK=/opt/wasi-sdk
           export PATH="$PWD"/node_modules/.bin:$PATH
           make wasm
 
-      - name: OCaml-wasm test
-        run: npm run test
-
       - name: Prepare artifact
         run: npm run dist
+
+      - name: Test artifact
+        run: npm run test
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
