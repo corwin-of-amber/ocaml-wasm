@@ -298,8 +298,7 @@ __control_setjmp(raise_buf.buf, ^ void (int val) {
   }
   if (prog == NULL) {           /* Interpreter is initializing */
 #ifdef THREADED_CODE
-    caml_instr_table = (char **) jumptable;
-    caml_instr_base = Jumptbl_base;
+    caml_init_thread_code(jumptable, Jumptbl_base);
 #endif
 #ifdef __wasi__
     accu = Val_unit; return;
