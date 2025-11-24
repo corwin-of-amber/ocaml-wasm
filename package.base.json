@@ -1,11 +1,11 @@
 {
-  "name": "@ocaml-wasm/4.12--base",
-  "version": "4.12.0",
+  "name": "@ocaml-wasm/4.14--base",
+  "version": "4.14.0-0",
   "description": "OCaml standard library + ocaml + ocamlc (byte)",
   "main": "index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/corwin-of-amber/ocaml-wasm.git#wasm-4.12"
+    "url": "git+https://github.com/corwin-of-amber/ocaml-wasm.git#wasm-4.14"
   },
   "author": "",
   "license": "LGPL-2.1-only"

@@ -11,7 +11,7 @@
   "license": "LGPL-2.1-only",
   "devDependencies": {
     "jszip-unzip": "^3.4.0-0",
-    "wasi-kernel": "github:corwin-of-amber/wasi-kernel"
+    "wasi-kernel": "github:ejgallego/wasi-kernel#npm_prepare"
   },
   "scripts": {
     "test": "node testsuite/wasm-node/sanity.js",
