@@ -21,7 +21,7 @@
 
 CAMLexport caml_domain_state* Caml_state;
 
-void caml_init_domain ()
+void caml_init_domain (void)
 {
   if (Caml_state != NULL)
     return;
@@ -92,3 +92,5 @@ void caml_init_domain ()
   Caml_state->checking_pointer_pc = NULL;
   #endif
 }
+
+CAMLexport void (*caml_atfork_hook)(void) = NULL;

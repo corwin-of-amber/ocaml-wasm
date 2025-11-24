@@ -33,7 +33,7 @@ m4_define([OCAML__DEVELOPMENT_VERSION], [false])
 
 m4_define([OCAML__VERSION_MAJOR], [4])
 m4_define([OCAML__VERSION_MINOR], [14])
-m4_define([OCAML__VERSION_PATCHLEVEL], [0])
+m4_define([OCAML__VERSION_PATCHLEVEL], [2])
 # Note that the OCAML__VERSION_EXTRA string defined below is always empty
 # for officially-released versions of OCaml.
 m4_define([OCAML__VERSION_EXTRA], [])
