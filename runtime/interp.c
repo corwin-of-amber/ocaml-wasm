@@ -210,6 +210,10 @@ static intnat caml_bcodcount;
 #endif
 
 #ifdef __wasi__
+//#define __wasik__
+#endif
+
+#ifdef __wasik__
 #include <alloca.h>
 #include <wasi/control.h>
 #else
@@ -254,7 +258,7 @@ value caml_interprete(code_t prog, asize_t prog_size)
   __block opcode_t curr_instr;
 #endif
 
-#ifndef __wasi__
+#ifndef __wasik__
 #ifdef THREADED_CODE
   static void * jumptable[] = {
 #    include "caml/jumptbl.h"
@@ -271,7 +275,7 @@ value caml_interprete(code_t prog, asize_t prog_size)
   initial_external_raise = Caml_state->external_raise;
   caml_callback_depth++;
 
-#ifdef __wasi__
+#ifdef __wasik__
 __control_setjmp(raise_buf.buf, ^ void (int val) {
 #ifdef THREADED_CODE
   static void * jumptable[] = {
@@ -300,7 +304,7 @@ __control_setjmp(raise_buf.buf, ^ void (int val) {
 #ifdef THREADED_CODE
     caml_init_thread_code(jumptable, Jumptbl_base);
 #endif
-#ifdef __wasi__
+#ifdef __wasik__
     accu = Val_unit; return;
 #else
     return Val_unit;
@@ -921,7 +925,7 @@ __control_setjmp(raise_buf.buf, ^ void (int val) {
         Caml_state->extern_sp = (value *) ((char *) Caml_state->stack_high
                                     - initial_sp_offset);
         caml_callback_depth--;
-#ifdef __wasi__
+#ifdef __wasik__
         accu = Make_exception_result(accu); return;
 #else
         return Make_exception_result(accu);
@@ -1182,7 +1186,7 @@ __control_setjmp(raise_buf.buf, ^ void (int val) {
       Caml_state->external_raise = initial_external_raise;
       Caml_state->extern_sp = sp;
       caml_callback_depth--;
-#ifdef __wasi__
+#ifdef __wasik__
       return;
 #else
       return accu;
@@ -1214,7 +1218,7 @@ __control_setjmp(raise_buf.buf, ^ void (int val) {
     }
   }
 #endif
-#ifdef __wasi__
+#ifdef __wasik__
 });
   return accu;
 #endif
