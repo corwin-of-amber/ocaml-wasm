@@ -1,0 +1,14 @@
+{
+    "*": {
+        "args": ["-fPIC", "-D__wasi__", "-D__wasik_dyld__", "-pthread",
+                 "-D_WASI_EMULATED_MMAN"]
+    },
+    "./dllthreads.so": {
+        "output": "dllthreads.wasm",
+        "args": ["-Wl,--no-entry", "-shared", "-Wl,--export-all", "-pthread",
+                 "-Wl,-allow-undefined", "-Wl,--unresolved-symbols=import-dynamic",           
+                 "-Wno-unused-command-line-argument"],
+        "noargs": ["re:^-Wl"],
+        "note": "-lwasi-... cannot be used because they are not relocateable"
+    }
+}

@@ -1,14 +1,20 @@
+#!/bin/bash -e
 export COPYFILE_DISABLE=1
 
-rm -f base.zip
-zip -j base.zip ocaml ocamlc stdlib/*.cm[ai] stdlib/*.cmo otherlibs/str/*.cm[ai] otherlibs/unix/*.cm[ai] otherlibs/systhreads/*.cm[ai]
+BYTE="ocaml ocamlc stdlib/*.cm[ai] stdlib/*.cmo otherlibs/str/*.cm[ai] otherlibs/unix/*.cm[ai] otherlibs/systhreads/*.cm[ai]"
 
+rm -f base.zip
+zip -j base.zip $BYTE
+
+# sry this is bsdtar-specific
+rm -f base.tar
+bsdtar cf base.tar -s '#.*/##g' $BYTE
 
 VER=`node -p 'require("./package.json").version'`
 
 rm -rf package 
 mkdir -p package/bin
-cp runtime/ocamlrun.wasm *.wasm otherlibs/*/*.wasm package/bin/
+cp runtime/ocamlrun.wasm otherlibs/*/*.wasm package/bin/
 cp package.json README.md package/
 touch package/index.js
 npm pack ./package

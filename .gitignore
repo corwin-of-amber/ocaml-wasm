@@ -44,6 +44,7 @@ _build
 *.wat
 *.tgz
 /base.zip
+/base.tar
 /package
 /wasi
 node_modules

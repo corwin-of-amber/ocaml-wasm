@@ -91,7 +91,13 @@ CAMLprim value unix_inet_addr_of_string(value s)
 
 #else
 
+#include <caml/alloc.h>
+
 CAMLprim value unix_inet_addr_of_string(value s)
-{ caml_invalid_argument("inet_addr_of_string not implemented"); }
+{
+  /* note: this primitive is not allowed to raise an error, */
+  /* as it is used during initialization. */
+  return caml_alloc_initialized_string(4, "\0\0\0\0");
+}
 
 #endif

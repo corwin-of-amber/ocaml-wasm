@@ -36,7 +36,9 @@ typedef int st_retcode;
 
 static int st_initialize(void)
 {
+#ifdef POSIX_SIGNALS
   caml_sigmask_hook = pthread_sigmask;
+#endif
   return 0;
 }
 
