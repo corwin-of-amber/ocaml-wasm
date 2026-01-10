@@ -25,7 +25,9 @@
 
 /* 1. For the runtime system. */
 
+#ifndef __wasi__
 #define POSIX_SIGNALS 1
+#endif
 
 /* Define POSIX_SIGNALS if signal handling is POSIX-compliant.
    In particular, sigaction(), sigprocmask() and the operations on
@@ -73,7 +75,10 @@
 
 /* 2. For the Unix library. */
 
-// #define HAS_SOCKETS 1
+#ifndef __wasi__
+#define HAS_SOCKETS 1
+#endif
+// (WASIX has sockets but not enough of them)
 
 /* Define HAS_SOCKETS if you have BSD sockets. */
 

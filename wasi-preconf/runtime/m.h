@@ -16,7 +16,9 @@
 
 /* Machine-related configuration */
 
-// #define ARCH_SIXTYFOUR 1
+#ifndef __wasi__
+#define ARCH_SIXTYFOUR 1
+#endif
 
 /* Define ARCH_SIXTYFOUR if the processor has a natural word size of 64 bits.
    That is, sizeof(char *) = 8.
@@ -45,10 +47,17 @@
    HAS_ARCH_CODE32 is ignored on 32-bit machines. */
 
 #define SIZEOF_INT 4
-#define SIZEOF_LONG 4
-#define SIZEOF_PTR 4
+#define SIZEOF_LONG 8
+#define SIZEOF_PTR 8
 #define SIZEOF_SHORT 2
 #define SIZEOF_LONGLONG 8
+
+#ifdef __wasi__
+#undef SIZEOF_LONG
+#undef SIZEOF_PTR
+#define SIZEOF_LONG 4
+#define SIZEOF_PTR 4
+#endif
 
 /* Define SIZEOF_INT, SIZEOF_LONG, SIZEOF_PTR, SIZEOF_SHORT and
    SIZEOF_LONGLONG to the sizes in bytes of the C types "int", "long",
