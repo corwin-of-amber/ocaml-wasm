@@ -1,7 +1,7 @@
 {
   "name": "ocaml-wasm",
   "version": "4.14.0-0",
-  "description": "OCaml runtime compiled to WebAssembly (wasi-sdk-12)",
+  "description": "OCaml runtime compiled to WebAssembly (wasi-sdk-16)",
   "main": "index.js",
   "repository": {
     "type": "git",

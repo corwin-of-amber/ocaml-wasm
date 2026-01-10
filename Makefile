@@ -1188,7 +1188,7 @@ config.status:
 .PHONY: wasm
 wasm:
 	cp wasi-preconf/runtime/*.h runtime/caml/
-	make -C runtime clean
+	make -C runtime clean DEPDIR=/tmp/dummy   # do not clean deps, it's annoying
 	wasi-kit make -C runtime ocamlrun
 	# (optional) build shared library stubs
 	./compile-shlibs
