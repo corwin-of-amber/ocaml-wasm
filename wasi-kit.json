@@ -8,20 +8,7 @@
         "args": ["main.b.wo",
             "-Wl,--allow-undefined", "-Wl,--import-table", "-Wl,--export-all",
             "-Wl,--whole-archive,-lc,--no-whole-archive",
-            "-Wl,--max-memory=16777216"],
+            "-Wl,--max-memory=4294967296"],
         "noargs": ["re:^-Wl"]
-    },
-    "dllthreads.so": {
-        "wasix": false,
-        "native": false,
-        "output": "dllthreads.wasm",
-        "args": ["-fPIC", "-D__wasi__",
-                 "-nostdlib", "-Wl,--shared", "-Wl,--export-all", 
-                 "-Wl,-allow-undefined",                 
-                 "-Wno-unused-command-line-argument"],
-        "noargs": ["re:^-Wl"]
-    },
-    "_comments": {
-        "sjlj": ["-mllvm", "-wasm-enable-sjlj"]
     }
 }

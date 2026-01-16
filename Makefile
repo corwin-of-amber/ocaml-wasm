@@ -1191,4 +1191,5 @@ wasm:
 	make -C runtime clean DEPDIR=/tmp/dummy   # do not clean deps, it's annoying
 	wasi-kit make -C runtime ocamlrun
 	# (optional) build shared library stubs
-	./compile-shlibs
+	make -C otherlibs clean DEPDIR=/tmp/dummy
+	wasi-kit make -C otherlibs

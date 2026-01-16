@@ -1,8 +1,6 @@
 {
     "*": {
-        "args": ["-fPIC", "-D__wasi__", "-pthread",
-                 "-D_WASI_EMULATED_MMAN"],
-                 "noargs": ["-pthread"]
+        "args": ["-fPIC", "-pthread"]
     },
     "./dllcamlstr.so": {
         "output": "dllcamlstr.wasm",
